@@ -2,6 +2,7 @@ package de.intranda.goobi.plugins.step.mixedocr;
 
 import com.google.gson.Gson;
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.Helper;
 import de.sub.goobi.helper.exceptions.DAOException;
 import de.sub.goobi.helper.exceptions.SwapException;
@@ -11,7 +12,6 @@ import net.xeoh.plugins.base.annotations.PluginImplementation;
 import org.apache.commons.configuration.SubnodeConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
 import org.apache.commons.configuration.reloading.FileChangedReloadingStrategy;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.http.HttpResponse;
 import org.apache.http.StatusLine;
 import org.apache.http.client.fluent.Request;
@@ -125,7 +125,7 @@ public class MixedOcrPlugin implements IStepPluginVersion2 {
     public SubnodeConfiguration getConfig(Step step) {
         String projectName = step.getProzess().getProjekt().getTitel();
         XMLConfiguration xmlConfig = ConfigPlugins.getPluginConfig(title);
-        xmlConfig.setExpressionEngine(new XPathExpressionEngine());
+        xmlConfig.setExpressionEngine(new SafeXPathExpressionEngine());
         xmlConfig.setReloadingStrategy(new FileChangedReloadingStrategy());
 
         SubnodeConfiguration conf = null;

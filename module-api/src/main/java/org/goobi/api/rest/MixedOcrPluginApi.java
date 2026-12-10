@@ -5,6 +5,7 @@ import de.intranda.digiverso.ocr.alto.model.structureclasses.logical.AltoDocumen
 import de.intranda.digiverso.ocr.alto.model.structureclasses.logical.Chapter;
 import de.intranda.goobi.plugins.step.mixedocr.MixedOcrDao;
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.Helper;
 import de.sub.goobi.helper.HelperSchritte;
 import de.sub.goobi.helper.exceptions.DAOException;
@@ -19,7 +20,6 @@ import lombok.extern.log4j.Log4j2;
 import org.apache.commons.configuration.SubnodeConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
 import org.apache.commons.configuration.reloading.FileChangedReloadingStrategy;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.io.FileUtils;
 import org.goobi.beans.Step;
 import org.goobi.production.enums.LogType;
@@ -73,7 +73,7 @@ public class MixedOcrPluginApi {
     public SubnodeConfiguration getConfig(Step step) {
         String projectName = step.getProzess().getProjekt().getTitel();
         XMLConfiguration xmlConfig = ConfigPlugins.getPluginConfig(title);
-        xmlConfig.setExpressionEngine(new XPathExpressionEngine());
+        xmlConfig.setExpressionEngine(new SafeXPathExpressionEngine());
         xmlConfig.setReloadingStrategy(new FileChangedReloadingStrategy());
 
         SubnodeConfiguration conf = null;
